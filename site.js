@@ -45,6 +45,14 @@
   document.addEventListener("click", (e) => { if (!menu.contains(e.target) || e.target.closest("a")) menu.open = false; });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") menu.open = false; });
 
+  /* ---------- Caderno: a foto acompanha o empreendimento em foco ---------- */
+  const fotos = $$(".fotos img");
+  const mostrarFoto = (n) => fotos.forEach((foto, i) => foto.classList.toggle("ativa", i === n));
+  $$("article[data-foto]").forEach((artigo) => {
+    const n = Number(artigo.dataset.foto);
+    ["pointerenter", "focusin", "click"].forEach((evento) => artigo.addEventListener(evento, () => mostrarFoto(n)));
+  });
+
   /* ---------- Movimento ----------
      Um só gesto na página: a foto se aproxima devagar e a próxima surge por cima. */
   const topo = $("#topo"), filme = $("#filme");
@@ -68,9 +76,7 @@
     cenas.forEach((cena, i) => {
       const entra = i ? PAUSA + (i - 1) * PASSO : 0, sai = PAUSA + i * PASSO;
       const texto = $(".texto", cena), foto = $("img", cena);
-      // As duas primeiras fotos são a mesma vista, por isso compartilham a aproximação.
-      if (i < 2) linha.fromTo(foto, { scale: 1 }, { scale: 1.16, transformOrigin: "57% 48%", duration: PAUSA + PASSO + TROCA }, 0);
-      else linha.fromTo(foto, { scale: 1 }, { scale: 1.1, duration: Math.min(sai + TROCA, total) - entra }, entra);
+      linha.fromTo(foto, { scale: 1 }, { scale: 1.1, duration: Math.min(sai + TROCA, total) - entra }, entra);
       if (i) {
         linha.fromTo(cena, { autoAlpha: 0 }, { autoAlpha: 1, duration: TROCA }, entra);
         linha.fromTo(texto, { autoAlpha: 0 }, { autoAlpha: 1, duration: TROCA * 0.5 }, entra + TROCA * 0.5);

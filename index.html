@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="fontes/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/dia.webp" as="image">
+<link rel="preload" href="img/joao-serra.jpg" as="image">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -16,8 +16,8 @@
 <header class="topo" id="topo">
   <a class="logo" href="#inicio" aria-label="João Vitor Medeiros, início"></a>
   <nav aria-label="Principal">
-    <a href="#horizon">Empreendimentos</a>
     <a href="#joao">Quem é o João</a>
+    <a href="#empreendimentos">Empreendimentos</a>
     <a href="#compra">Como comprar</a>
     <a href="#duvidas">Dúvidas</a>
   </nav>
@@ -25,8 +25,8 @@
   <details class="menu" id="menu">
     <summary>Menu</summary>
     <div>
-      <a href="#horizon">Empreendimentos</a>
       <a href="#joao">Quem é o João</a>
+      <a href="#empreendimentos">Empreendimentos</a>
       <a href="#compra">Como comprar</a>
       <a href="#duvidas">Dúvidas</a>
     </div>
@@ -36,43 +36,15 @@
 <main id="conteudo">
 <div class="filme" id="filme">
   <div class="palco">
-    <section class="cena" id="inicio">
-      <img src="img/dia.webp" width="1800" height="1013" alt="Vista aérea de Porto Belo durante o dia, com o mar ao fundo" fetchpriority="high">
+    <section class="cena retrato" id="inicio">
+      <img src="img/joao-serra.jpg" width="735" height="1400" alt="João Vitor de camiseta clara, olhando para a serra" fetchpriority="high">
       <div class="texto">
         <h1>Comprar bem começa por <em>entender.</em></h1>
         <p>Imóveis em Porto Belo e Itapema, com cada passo da compra explicado com calma.</p>
       </div>
     </section>
-    <section class="cena">
-      <img src="img/entardecer.webp" width="1800" height="1005" alt="A mesma vista ao entardecer">
-      <div class="texto"><p class="fala">Do primeiro mergulho ao fim de tarde, <em>o litoral vira rotina.</em></p></div>
-    </section>
-    <section class="cena" id="horizon">
-      <img src="img/horizon-vista.webp" width="1800" height="1013" alt="Torre do Balas Horizon com o mar ao fundo">
-      <div class="texto">
-        <h2>Balas <em>Horizon</em></h2>
-        <p>Vila Nova, Porto Belo. Duas torres de 31 pavimentos, unidades de 24 a 75 m², a cerca de 5 minutos do mar.</p>
-        <a class="botao claro" href="#contato" data-interesse="Balas Horizon">Quero saber mais</a>
-      </div>
-    </section>
-    <section class="cena">
-      <img src="img/horizon-piscina.webp" width="1425" height="795" alt="Piscina do Balas Horizon iluminada ao entardecer">
-      <div class="texto"><p class="fala">A piscina, <em>quando o dia desacelera.</em></p></div>
-    </section>
-    <section class="cena" id="tower">
-      <img src="img/tower-aerea.webp" width="1645" height="925" alt="Vista aérea do Balas Tower ao pôr do sol">
-      <div class="texto">
-        <h2>Balas <em>Tower</em></h2>
-        <p>Perequê, Porto Belo. Torre única com 161 unidades e sete coberturas duplex, a 800 metros do mar.</p>
-        <a class="botao claro" href="#contato" data-interesse="Balas Tower">Quero saber mais</a>
-      </div>
-    </section>
-    <section class="cena">
-      <img src="img/tower-rooftop.webp" width="1732" height="974" alt="Piscina no topo do Balas Tower com o sol se pondo no mar">
-      <div class="texto"><p class="fala">No último andar, <em>o mar inteiro.</em></p></div>
-    </section>
     <section class="cena retrato" id="joao">
-      <img src="img/joao-serra.jpg" width="735" height="1400" alt="João Vitor de camiseta clara, olhando para a serra">
+      <img src="img/joao-sorrindo.jpg" width="787" height="1400" alt="João Vitor sorrindo, com a mata ao fundo">
       <div class="texto">
         <h2>Prazer, <em>João.</em></h2>
         <p>Trabalho na Elo, com imóveis em Porto Belo e Itapema. Mostro o empreendimento por dentro, explico cada etapa e digo também o que precisa de atenção.</p>
@@ -81,6 +53,43 @@
     </section>
   </div>
 </div>
+
+<section class="caderno" id="empreendimentos">
+  <div class="lista">
+    <h2>Imóveis que eu conheço <em>por dentro</em></h2>
+    <p class="aviso-elo">Os dois são da B.Balas, construtora ligada à Elo, onde eu trabalho.</p>
+    <article data-foto="0">
+      <img src="img/horizon-piscina.webp" width="1425" height="795" loading="lazy" alt="Perspectiva da piscina do Balas Horizon ao entardecer">
+      <h3>Balas Horizon</h3>
+      <p>Vila Nova, Porto Belo</p>
+      <dl>
+        <div><dt>Unidades</dt><dd>299, em duas torres</dd></div>
+        <div><dt>Metragem</dt><dd>24 a 75 m²</dd></div>
+        <div><dt>Até o mar</dt><dd>Cerca de 5 minutos</dd></div>
+        <div><dt>Obra prevista</dt><dd>Nov. 2028 a nov. 2033</dd></div>
+      </dl>
+      <p class="curta">Aqui entra a opinião do João sobre o Horizon.</p>
+      <a class="ligacao" href="#contato" data-interesse="Balas Horizon">Perguntar sobre o Horizon</a>
+    </article>
+    <article data-foto="1">
+      <img src="img/tower-rooftop.webp" width="1732" height="974" loading="lazy" alt="Perspectiva da piscina no topo do Balas Tower, com vista para o mar">
+      <h3>Balas Tower</h3>
+      <p>Perequê, Porto Belo</p>
+      <dl>
+        <div><dt>Unidades</dt><dd>161, em uma torre</dd></div>
+        <div><dt>Plantas</dt><dd>2, 3 ou 4 suítes</dd></div>
+        <div><dt>Até o mar</dt><dd>800 metros</dd></div>
+        <div><dt>Obra prevista</dt><dd>Nov. 2026 a nov. 2031</dd></div>
+      </dl>
+      <p class="curta">Aqui entra a opinião do João sobre o Tower.</p>
+      <a class="ligacao" href="#contato" data-interesse="Balas Tower">Perguntar sobre o Tower</a>
+    </article>
+  </div>
+  <div class="fotos" aria-hidden="true">
+    <img class="ativa" src="img/horizon-piscina.webp" width="1425" height="795" loading="lazy" alt="">
+    <img src="img/tower-rooftop.webp" width="1732" height="974" loading="lazy" alt="">
+  </div>
+</section>
 
 <section class="claro-1" id="compra">
   <h2>Na planta, você paga <em>enquanto o prédio sobe.</em></h2>
@@ -102,7 +111,6 @@
 </section>
 
 <section class="contato" id="contato">
-  <img src="img/tower-noite.webp" width="1800" height="1350" loading="lazy" alt="">
   <div class="contato-corpo">
     <div>
       <h2>Me conta o que você <em>procura.</em></h2>
@@ -125,7 +133,7 @@
 <footer>
   <span class="logo" role="img" aria-label="João Vitor Medeiros"></span>
   <p>Imóveis em Porto Belo e Itapema, SC<br>Elo</p>
-  <p>Protótipo para avaliação. Imagens dos empreendimentos: perspectivas do site da B.Balas, com uso final sujeito à autorização.</p>
+  <p>Protótipo para avaliação. Imagens dos empreendimentos: perspectivas do site da B.Balas, com uso final sujeito à autorização. Dados e prazos informados pela construtora, sujeitos a alteração.</p>
 </footer>
 
 <script src="vendor/gsap.min.js"></script>
