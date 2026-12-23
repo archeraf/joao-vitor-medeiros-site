@@ -1,0 +1,35 @@
+{
+  "ordem": 1,
+  "nome": "Nome do imóvel",
+  "bairro": "Bairro",
+  "cidade": "Assunção",
+  "finalidades": ["morar", "investir"],
+  "resumo": "Uma frase sobre o imóvel.",
+  "dados": { "Tamanho": "60 a 120 m²", "Quartos": "1 a 3", "Vagas": "1", "Entrega prevista": "Dez. de 2028" },
+  "sobre": ["Primeiro parágrafo.", "Segundo parágrafo."],
+  "observacao": "Opinião do João. Deixe vazio para não aparecer.",
+  "pagamento": [{ "nome": "Entrada", "texto": "Como funciona." }],
+  "endereco": "Rua, número, bairro, Assunção, Paraguai",
+  "construtora": "Nome da construtora",
+  "fotos": [{ "arquivo": "foto-1.webp", "largura": 1600, "altura": 900, "texto": "O que a foto mostra" }],
+  "traducoes": {
+    "es": {
+      "cidade": "Asunción",
+      "resumo": "Una frase sobre la propiedad.",
+      "dados": { "Superficie": "60 a 120 m²", "Dormitorios": "1 a 3", "Cocheras": "1", "Entrega prevista": "Dic. de 2028" },
+      "sobre": ["Primer párrafo.", "Segundo párrafo."],
+      "observacao": "Opinión de João.",
+      "pagamento": [{ "nome": "Entrega inicial", "texto": "Cómo funciona." }],
+      "textosDasFotos": ["Lo que muestra la foto"]
+    },
+    "en": {
+      "cidade": "Asunción",
+      "resumo": "One sentence about the property.",
+      "dados": { "Size": "60 to 120 m²", "Bedrooms": "1 to 3", "Parking": "1", "Expected handover": "Dec. 2028" },
+      "sobre": ["First paragraph.", "Second paragraph."],
+      "observacao": "João's opinion.",
+      "pagamento": [{ "nome": "Down payment", "texto": "How it works." }],
+      "textosDasFotos": ["What the photo shows"]
+    }
+  }
+}

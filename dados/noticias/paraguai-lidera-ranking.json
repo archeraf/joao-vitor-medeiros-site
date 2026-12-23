@@ -1,0 +1,51 @@
+{
+  "data": "2026-12-23",
+  "tipo": "noticia",
+  "assunto": "Paraguai",
+  "titulo": "Paraguai lidera ranking de recomendações para investir",
+  "resposta": "77% de recomendações favoráveis entre 18 economias avaliadas.",
+  "foto": {
+    "arquivo": "paraguai-ranking.webp",
+    "largura": 1122,
+    "altura": 830,
+    "texto": "Dois homens de terno entre bandeiras do Paraguai, em um salão oficial",
+    "credito": "Imagem de referência: Conexão Política"
+  },
+  "texto": [
+    "O Paraguai liderou as recomendações de investimento entre as 18 economias avaliadas, segundo o Índice Internacional de Risco-País de 2026, elaborado pelo Adam Smith Center for Economic Freedom, da Universidade Internacional da Flórida, nos Estados Unidos.",
+    "O levantamento, apresentado em 7 de dezembro de 2026, consultou 1.649 especialistas de diferentes setores e avaliou 18 economias, incluindo Espanha e Portugal. O Paraguai liderou a classificação, com 77% de recomendações favoráveis, seguido por Chile e República Dominicana, ambos com 68%, e Peru, com 64%.",
+    "Na contramão do país vizinho, o Brasil apareceu na penúltima posição, com apenas 18% de recomendações favoráveis, à frente somente do México, que registrou 10%. A diferença entre Brasil e Paraguai chegou a 59 pontos percentuais.",
+    "Entre os fatores que favorecem a economia paraguaia estão a baixa carga tributária, o crescimento econômico, a estabilidade macroeconômica e a ampla disponibilidade de energia hidrelétrica. O imposto sobre a renda empresarial no país possui alíquota geral de 10%."
+  ],
+  "fonte": "Índice Internacional de Risco-País 2026, Adam Smith Center (FIU)",
+  "traducoes": {
+    "es": {
+      "assunto": "Paraguay",
+      "titulo": "Paraguay lidera el ranking de recomendaciones para invertir",
+      "resposta": "77% de recomendaciones favorables entre 18 economías evaluadas.",
+      "textoDaFoto": "Dos hombres de traje entre banderas de Paraguay, en un salón oficial",
+      "credito": "Imagen de referencia: Conexão Política",
+      "texto": [
+        "Paraguay lideró las recomendaciones de inversión entre las 18 economías evaluadas, según el Índice Internacional de Riesgo País 2026, elaborado por el Adam Smith Center for Economic Freedom, de la Universidad Internacional de Florida, en Estados Unidos.",
+        "El estudio, presentado el 7 de diciembre de 2026, consultó a 1.649 especialistas de distintos sectores y evaluó 18 economías, entre ellas España y Portugal. Paraguay encabezó la clasificación, con 77% de recomendaciones favorables, seguido por Chile y República Dominicana, ambos con 68%, y Perú, con 64%.",
+        "En sentido contrario al de su vecino, Brasil apareció en la penúltima posición, con apenas 18% de recomendaciones favorables, solo por delante de México, que registró 10%. La diferencia entre Brasil y Paraguay llegó a 59 puntos porcentuales.",
+        "Entre los factores que favorecen a la economía paraguaya están la baja carga tributaria, el crecimiento económico, la estabilidad macroeconómica y la amplia disponibilidad de energía hidroeléctrica. El impuesto a la renta empresarial en el país tiene una tasa general del 10%."
+      ],
+      "fonte": "Índice Internacional de Riesgo País 2026, Adam Smith Center (FIU)"
+    },
+    "en": {
+      "assunto": "Paraguay",
+      "titulo": "Paraguay tops ranking of investment recommendations",
+      "resposta": "77% favorable recommendations among 18 economies assessed.",
+      "textoDaFoto": "Two men in suits between Paraguayan flags, in an official hall",
+      "credito": "Reference image: Conexão Política",
+      "texto": [
+        "Paraguay led investment recommendations among the 18 economies assessed, according to the 2026 International Country Risk Index, produced by the Adam Smith Center for Economic Freedom at Florida International University, in the United States.",
+        "The survey, presented on December 7, 2026, consulted 1,649 specialists from different sectors and assessed 18 economies, including Spain and Portugal. Paraguay topped the ranking with 77% favorable recommendations, followed by Chile and the Dominican Republic, both with 68%, and Peru, with 64%.",
+        "In contrast to its neighbor, Brazil came second to last, with only 18% favorable recommendations, ahead only of Mexico, which recorded 10%. The gap between Brazil and Paraguay reached 59 percentage points.",
+        "Factors favoring the Paraguayan economy include a low tax burden, economic growth, macroeconomic stability and the wide availability of hydroelectric power. The country's general corporate income tax rate is 10%."
+      ],
+      "fonte": "International Country Risk Index 2026, Adam Smith Center (FIU)"
+    }
+  }
+}
