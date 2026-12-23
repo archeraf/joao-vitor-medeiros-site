@@ -3,121 +3,90 @@
   const $ = (s, raiz = document) => raiz.querySelector(s);
   const $$ = (s, raiz = document) => [...raiz.querySelectorAll(s)];
 
-  /* ---------- Formulário ---------- */
-  const opcoes = (grupo, itens) => {
-    $(`#op-${grupo}`).innerHTML = itens.map(([id, texto, frase], i) =>
-      `<label for="${grupo}-${id}"><input type="radio" id="${grupo}-${id}" name="${grupo}" value="${frase}"${i ? "" : " checked"}>${texto}</label>`).join("");
+  /* ---------- Topo: fica claro quando a foto da capa sai de trás dele ---------- */
+  const topo = $(".topo");
+  const pintarTopo = () => {
+    const folha = $("main:not([hidden]) .folha");
+    topo.classList.toggle("solido", !folha || folha.getBoundingClientRect().top < topo.offsetHeight);
   };
-  opcoes("objetivo", [["morar", "Morar", "para morar"], ["investir", "Investir", "para investir"], ["temporada", "Temporada", "para alugar na temporada"]]);
-  opcoes("cidade", [["indeciso", "Ainda não sei", "em Porto Belo ou Itapema"], ["porto-belo", "Porto Belo", "em Porto Belo"], ["itapema", "Itapema", "em Itapema"]]);
+  addEventListener("scroll", pintarTopo, { passive: true });
+  addEventListener("resize", pintarTopo);
 
-  const formulario = $("#formulario");
-  const montarMensagem = () => {
-    const dados = new FormData(formulario);
-    const nome = dados.get("nome").trim(), duvida = dados.get("duvida").trim();
-    const texto = `Oi, João! ${nome ? `Meu nome é ${nome}. ` : ""}Procuro um imóvel ${dados.get("cidade")}, ${dados.get("objetivo")}.${duvida ? ` ${duvida}` : ""}`;
-    $("#mensagem").textContent = texto;
-    return texto;
-  };
-  formulario.addEventListener("input", montarMensagem);
-  formulario.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const texto = montarMensagem();
-    try {
-      await navigator.clipboard.writeText(texto);
-      $("#aviso").textContent = "Mensagem copiada. No site final, este botão abre o WhatsApp do João.";
-    } catch {
-      getSelection().selectAllChildren($("#mensagem"));
-      $("#aviso").textContent = "Não foi possível copiar. A mensagem ficou selecionada para você copiar.";
-    }
-  });
-  $$("[data-interesse]").forEach((link) => link.addEventListener("click", () => {
-    const pedido = `Quero saber mais sobre o ${link.dataset.interesse}.`, campo = $("#duvida");
-    // Mantém o que a pessoa já escreveu.
-    if (!campo.value.includes(pedido)) campo.value = `${campo.value.trim()} ${pedido}`.trim();
-    $("#cidade-porto-belo").checked = true;
-    montarMensagem();
-  }));
-  montarMensagem();
-
-  /* ---------- Menu ---------- */
-  const menu = $("#menu");
+  const menu = $(".menu");
   document.addEventListener("click", (e) => { if (!menu.contains(e.target) || e.target.closest("a")) menu.open = false; });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") menu.open = false; });
 
-  /* ---------- Caderno: a foto acompanha o empreendimento em foco ---------- */
-  const fotos = $$(".fotos img");
-  const mostrarFoto = (n) => fotos.forEach((foto, i) => foto.classList.toggle("ativa", i === n));
-  $$("article[data-foto]").forEach((artigo) => {
-    const n = Number(artigo.dataset.foto);
-    ["pointerenter", "focusin", "click"].forEach((evento) => artigo.addEventListener(evento, () => mostrarFoto(n)));
+  /* ---------- Conversa: enquanto não há número cadastrado, mostra a mensagem pronta ---------- */
+  const conversa = $("#conversa"), aviso = $("#conversa-aviso"), avisoInicial = aviso.textContent;
+  $$("[data-mensagem]").forEach((botao) => botao.addEventListener("click", () => {
+    $("#conversa-texto").textContent = botao.dataset.mensagem;
+    aviso.textContent = avisoInicial;
+    conversa.showModal();
+  }));
+  $("#conversa-fechar").addEventListener("click", () => conversa.close());
+  conversa.addEventListener("click", (e) => { if (e.target === conversa) conversa.close(); });
+  $("#conversa-copiar").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("#conversa-texto").textContent);
+      aviso.textContent = "Mensagem copiada.";
+    } catch {
+      getSelection().selectAllChildren($("#conversa-texto"));
+      aviso.textContent = "Não foi possível copiar. A mensagem ficou selecionada para você copiar.";
+    }
   });
 
-  /* ---------- Movimento ----------
-     Um só gesto na página: a foto se aproxima devagar e a próxima surge por cima. */
-  const topo = $("#topo"), filme = $("#filme");
-  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const podeAnimar = window.gsap && window.ScrollTrigger && !calmo;
-
-  const pintarTopo = () => topo.classList.toggle("solido", filme.getBoundingClientRect().bottom < 80);
-  addEventListener("scroll", pintarTopo, { passive: true });
-  pintarTopo();
-
-  if (podeAnimar) {
-    const cenas = $$(".cena", filme);
-    const TROCA = 0.6, PAUSA = 0.9, PASSO = TROCA + PAUSA; // em alturas de tela
-    const total = PAUSA + (cenas.length - 1) * PASSO;
-    filme.style.setProperty("--duracao", `${(total + 1) * 100}svh`);
-    document.documentElement.classList.add("anima");
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({ ignoreMobileResize: true });
-
-    const linha = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: filme, start: "top top", end: "bottom bottom", scrub: true } });
-    cenas.forEach((cena, i) => {
-      const entra = i ? PAUSA + (i - 1) * PASSO : 0, sai = PAUSA + i * PASSO;
-      const texto = $(".texto", cena), foto = $("img", cena);
-      linha.fromTo(foto, { scale: 1 }, { scale: 1.1, duration: Math.min(sai + TROCA, total) - entra }, entra);
-      if (i) {
-        linha.fromTo(cena, { autoAlpha: 0 }, { autoAlpha: 1, duration: TROCA }, entra);
-        linha.fromTo(texto, { autoAlpha: 0 }, { autoAlpha: 1, duration: TROCA * 0.5 }, entra + TROCA * 0.5);
-      }
-      if (i < cenas.length - 1) linha.to(texto, { autoAlpha: 0, duration: TROCA * 0.5 }, sai);
-    });
-
-    let lenis = null;
-    if (window.Lenis && matchMedia("(pointer: fine)").matches) {
-      lenis = new Lenis({ lerp: 0.09 });
-      lenis.on("scroll", ScrollTrigger.update);
-      gsap.ticker.add((t) => lenis.raf(t * 1000));
-      gsap.ticker.lagSmoothing(0);
-    }
-
-    // Uma cena fica sempre no mesmo lugar da tela: o link leva ao momento dela no filme.
-    const destino = (alvo) => {
-      const i = cenas.indexOf(alvo);
-      if (i < 0) return alvo.getBoundingClientRect().top + scrollY;
-      const momento = i ? PAUSA + (i - 1) * PASSO + TROCA + 0.15 : 0;
-      return filme.offsetTop + (momento / total) * (filme.offsetHeight - $(".palco").offsetHeight);
+  /* ---------- Galeria ---------- */
+  $$(".galeria").forEach((galeria) => {
+    const trilho = $(".trilho", galeria), setas = $$("[data-passo]", galeria);
+    const passar = (sentido) => trilho.scrollBy({ left: sentido * ($("figure", trilho).offsetWidth + 16), behavior: "smooth" });
+    const atualizar = () => {
+      setas[0].disabled = trilho.scrollLeft < 8;
+      setas[1].disabled = trilho.scrollLeft + trilho.clientWidth > trilho.scrollWidth - 8;
     };
-    const irPara = (alvo, suave) => {
-      const y = destino(alvo);
-      if (lenis) lenis.scrollTo(y, suave ? { duration: 1.6 } : { immediate: true });
-      else scrollTo({ top: y, behavior: suave ? "smooth" : "instant" });
-    };
-    $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
-      const alvo = $(a.getAttribute("href"));
-      if (!alvo) return;
-      e.preventDefault();
-      history.replaceState(null, "", a.getAttribute("href"));
-      irPara(alvo, true);
-      alvo.setAttribute("tabindex", "-1");
-      alvo.focus({ preventScroll: true });
-    }));
-    addEventListener("load", () => {
-      ScrollTrigger.refresh();
-      const alvo = /^#[\w-]+$/.test(location.hash) && $(location.hash);
-      // Espera o navegador terminar o próprio salto até a âncora.
-      if (alvo) setTimeout(() => irPara(alvo, false), 120);
+    setas.forEach((seta) => seta.addEventListener("click", () => passar(Number(seta.dataset.passo))));
+    trilho.addEventListener("keydown", (e) => {
+      const sentido = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (sentido) { e.preventDefault(); passar(sentido); }
     });
+    trilho.addEventListener("scroll", atualizar, { passive: true });
+    new ResizeObserver(atualizar).observe(trilho);
+  });
+
+  /* ---------- Filtro: só existe quando há muitos imóveis ---------- */
+  const filtro = $("#filtro");
+  if (filtro) {
+    const filtrar = () => {
+      const lugar = $("#filtro-lugar").value, finalidade = $("#filtro-finalidade").value;
+      let total = 0;
+      $$(".imoveis > li").forEach((item) => {
+        const serve = (!lugar || item.dataset.lugar === lugar) && (!finalidade || item.dataset.finalidades.split("|").includes(finalidade));
+        item.hidden = !serve;
+        total += serve;
+      });
+      $("#filtro-total").textContent = total === 1 ? "1 imóvel" : total ? `${total} imóveis` : "Nenhum imóvel com essa combinação.";
+    };
+    filtro.addEventListener("input", filtrar);
+    filtro.addEventListener("submit", (e) => e.preventDefault());
+    filtrar();
   }
+
+  /* ---------- Versão de arquivo único: cada página é um <main> e o endereço diz qual aparece ---------- */
+  const paginas = $$("main[data-pagina]");
+  if (paginas.length) {
+    const mostrar = () => {
+      const nome = location.hash.slice(1);
+      const pagina = paginas.find((p) => p.dataset.pagina === nome) ?? paginas[0];
+      const mudou = pagina.hidden;
+      paginas.forEach((p) => { p.hidden = p !== pagina; });
+      document.body.className = pagina.dataset.classe;
+      const secao = pagina === paginas[0] && nome ? document.getElementById(nome) : null;
+      if (secao && nome !== "inicio") secao.scrollIntoView({ behavior: mudou ? "instant" : "smooth" });
+      else scrollTo({ top: 0, behavior: mudou ? "instant" : "smooth" });
+      pintarTopo();
+    };
+    const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    addEventListener("hashchange", () => (document.startViewTransition && !calmo ? document.startViewTransition(mostrar) : mostrar()));
+    mostrar();
+  }
+  pintarTopo();
 }

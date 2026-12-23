@@ -1,0 +1,18 @@
+{
+  "data": "2026-12-22",
+  "assunto": "Dúvida do comprador",
+  "titulo": "Quanto custa a compra além do imóvel?",
+  "resposta": "Reserve uma parte para isso antes de fechar.",
+  "texto": [
+    "## ITBI",
+    "É o imposto da prefeitura sobre a compra. Cada cidade define o percentual.",
+    "## Escritura",
+    "É feita no tabelionato, em geral quando a compra é à vista.",
+    "## Registro",
+    "É feito no cartório de imóveis. É ele que torna o imóvel seu de fato.",
+    "## Financiamento",
+    "Quando há banco, entram a avaliação do imóvel e as tarifas.",
+    "## Mudança",
+    "Some móveis, ligações de água e luz e o condomínio desde a entrega."
+  ]
+}

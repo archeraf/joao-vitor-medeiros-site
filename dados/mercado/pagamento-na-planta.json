@@ -1,0 +1,18 @@
+{
+  "data": "2026-12-23",
+  "assunto": "Dúvida do comprador",
+  "titulo": "Como funciona o pagamento na planta?",
+  "resposta": "Você paga enquanto o prédio sobe.",
+  "texto": [
+    "## Entrada",
+    "É o primeiro valor, que garante a sua unidade.",
+    "## Parcelas da obra",
+    "São mensais e acompanham a construção. Um índice do setor corrige o valor, então a parcela muda com o tempo.",
+    "## Reforços",
+    "São parcelas maiores, em datas combinadas, a cada seis meses ou uma vez por ano.",
+    "## Chaves",
+    "O saldo é pago na entrega, com financiamento do banco ou à vista.",
+    "## Antes de assinar",
+    "Simule com folga, contando com a correção das parcelas. E peça o número do registro de incorporação, que mostra que a venda está regular no cartório."
+  ]
+}

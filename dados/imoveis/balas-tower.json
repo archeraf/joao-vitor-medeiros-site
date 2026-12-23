@@ -1,0 +1,34 @@
+{
+  "ordem": 2,
+  "nome": "Balas Tower",
+  "bairro": "Perequê",
+  "cidade": "Porto Belo",
+  "pais": "Brasil",
+  "situacao": "Lançamento",
+  "finalidades": ["Morar", "Investir"],
+  "resumo": "Apartamentos amplos e sete coberturas duplex, com piscina no alto da torre.",
+  "dados": {
+    "Plantas": "2, 3 ou 4 suítes",
+    "Vagas": "2 ou 3",
+    "Até o mar": "800 metros",
+    "Entrega prevista": "Nov. de 2031"
+  },
+  "valeSaber": [
+    "São 800 metros até o mar. Vale fazer o caminho a pé antes de escolher.",
+    "A obra vai até 2031. As parcelas são corrigidas nesse período, então simule com folga."
+  ],
+  "observacao": "",
+  "morar": "As plantas têm de duas a quatro suítes e pelo menos duas vagas, o que atende bem uma família.",
+  "investir": "Planta grande tem público diferente da unidade compacta. Defina antes se a ideia é revender ou alugar.",
+  "obra": "Nov. de 2026 a nov. de 2031",
+  "endereco": "Perequê, Porto Belo, SC",
+  "construtora": "B.Balas",
+  "registro": "",
+  "fotos": [
+    { "arquivo": "tower-1.webp", "largura": 1732, "altura": 974, "texto": "Piscina no alto da torre" },
+    { "arquivo": "tower-2.webp", "largura": 1600, "altura": 900, "texto": "Sala integrada à cozinha" },
+    { "arquivo": "tower-3.webp", "largura": 1200, "altura": 1500, "texto": "Cobertura duplex" },
+    { "arquivo": "tower-4.webp", "largura": 1562, "altura": 878, "texto": "Lounge externo" },
+    { "arquivo": "tower-5.webp", "largura": 1645, "altura": 925, "texto": "A torre e a cidade" }
+  ]
+}
