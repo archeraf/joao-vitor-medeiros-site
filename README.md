@@ -3,7 +3,7 @@
 Site estático, em HTML, CSS e JavaScript puros. As páginas são montadas a partir dos cadastros da pasta `dados`.
 
 - `dados/imoveis/`: um arquivo por imóvel. O nome do arquivo vira o endereço da página.
-- `dados/mercado/`: um arquivo por texto da área Mercado.
+- `dados/mercado/`: um arquivo por texto da área Mercado. Para notícia, use `"tipo": "noticia"`, `fonte` e, se houver, `foto` (arquivo em `img/mercado/`).
 - `dados/site.json`: WhatsApp (só números, com 55 e DDD), CRECI e quantidade de imóveis que liga os filtros.
 - `img/imoveis/`: fotos citadas nos cadastros.
 - `gerar.mjs`: monta as páginas. `estilo.css` e `site.js`: visual e comportamento.

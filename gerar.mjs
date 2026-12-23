@@ -14,7 +14,7 @@ const lerPasta = (nome) => readdirSync(join(pasta, "dados", nome))
 
 const site = lerJson("dados/site.json");
 const imoveis = lerPasta("imoveis").sort((a, b) => a.ordem - b.ordem);
-const textos = lerPasta("mercado").sort((a, b) => b.data.localeCompare(a.data));
+const textos = lerPasta("mercado").sort((a, b) => b.data.localeCompare(a.data) || (b.tipo === "noticia") - (a.tipo === "noticia"));
 
 const esc = (valor) => String(valor).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const lista = (itens, molde) => itens.map(molde).join("\n");
@@ -24,6 +24,10 @@ for (const imovel of imoveis) {
   for (const foto of imovel.fotos) {
     if (!existsSync(join(pasta, "img/imoveis", foto.arquivo))) throw new Error(`Foto não encontrada: img/imoveis/${foto.arquivo}`);
   }
+}
+
+for (const texto of textos) {
+  if (texto.foto && !existsSync(join(pasta, "img/mercado", texto.foto.arquivo))) throw new Error(`Foto não encontrada: img/mercado/${texto.foto.arquivo}`);
 }
 
 /* ---------- Endereços: mudam conforme a profundidade da página ---------- */
@@ -87,8 +91,13 @@ const filtro = () => {
   return `<form class="filtro" id="filtro">${campo("filtro-lugar", "Onde", lugares)}${campo("filtro-finalidade", "Para", finalidades)}<p id="filtro-total" role="status"></p></form>`;
 };
 
-const chamadaTexto = (texto, e) => `<li><a href="${e.texto(texto.id)}">
-  <span class="assunto">${esc(texto.assunto)}</span>
+const dataPorExtenso = (data) => new Date(`${data}T12:00:00Z`).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+const rotulo = (texto) => (texto.tipo === "noticia" ? `Notícia, ${dataPorExtenso(texto.data)}. ${texto.assunto}` : texto.assunto);
+const fotoTexto = (texto, e, extra = "") => `<img src="${e.arquivo(`img/mercado/${texto.foto.arquivo}`)}" width="${texto.foto.largura}" height="${texto.foto.altura}" alt="${esc(texto.foto.texto)}" style="view-transition-name:foto-${texto.id}"${extra}>`;
+const chamadaTexto = (texto, e) => `<li${texto.foto ? ' class="com-foto"' : ""}><a href="${e.texto(texto.id)}">
+  ${texto.foto ? fotoTexto(texto, e, ' loading="lazy"') : ""}
+  <span class="assunto">${esc(rotulo(texto))}</span>
   <h3>${esc(texto.titulo)}</h3>
   <p class="curta">${esc(texto.resposta)}</p>
 </a></li>`;
@@ -179,14 +188,13 @@ const paginaImovel = (imovel, e) => {
 </div>`;
 };
 
-const dataPorExtenso = (data) => new Date(`${data}T12:00:00Z`).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-
 const paginaTexto = (texto, e) => `<article class="leitura">
-  <p class="assunto">${esc(texto.assunto)}</p>
+  <p class="assunto">${esc(rotulo(texto))}</p>
   <h1>${esc(texto.titulo)}</h1>
   <p class="curta">${esc(texto.resposta)}</p>
+  ${texto.foto ? `<figure>${fotoTexto(texto, e)}<figcaption>${esc(texto.foto.credito)}</figcaption></figure>` : ""}
   ${lista(texto.texto, (linha) => (linha.startsWith("## ") ? `<h2>${esc(linha.slice(3))}</h2>` : `<p>${esc(linha)}</p>`))}
-  <p class="nota">Atualizado em ${dataPorExtenso(texto.data)}</p>
+  <p class="nota">${texto.fonte ? `Fonte: ${esc(texto.fonte)}` : `Atualizado em ${dataPorExtenso(texto.data)}`}</p>
   ${conversar("Tirar uma dúvida com o João")}
   <a class="ligacao" href="${e.mercado}">Ver outros textos</a>
 </article>`;
@@ -261,7 +269,8 @@ if (arquivoUnico) {
   }
   for (const texto of textos) {
     gravar(`mercado/${texto.id}.html`, {
-      titulo: `${texto.titulo} | João Vitor Medeiros`, descricao: texto.resposta, classe: "clara", montar: (e) => paginaTexto(texto, e),
+      titulo: `${texto.titulo} | João Vitor Medeiros`, descricao: texto.resposta, classe: "clara",
+      ...(texto.foto && { imagem: `img/mercado/${texto.foto.arquivo}` }), montar: (e) => paginaTexto(texto, e),
     });
   }
 }

@@ -1,0 +1,21 @@
+{
+  "data": "2026-12-23",
+  "tipo": "noticia",
+  "assunto": "Paraguai",
+  "titulo": "Paraguai lidera ranking de recomendações para investir",
+  "resposta": "77% de recomendações favoráveis entre 18 economias avaliadas.",
+  "foto": {
+    "arquivo": "paraguai-ranking.webp",
+    "largura": 1122,
+    "altura": 830,
+    "texto": "Dois homens de terno entre bandeiras do Paraguai, em um salão oficial",
+    "credito": "Imagem de referência: Conexão Política"
+  },
+  "texto": [
+    "O Paraguai liderou as recomendações de investimento entre as 18 economias avaliadas, segundo o Índice Internacional de Risco-País de 2026, elaborado pelo Adam Smith Center for Economic Freedom, da Universidade Internacional da Flórida, nos Estados Unidos.",
+    "O levantamento, apresentado em 7 de dezembro de 2026, consultou 1.649 especialistas de diferentes setores e avaliou 18 economias, incluindo Espanha e Portugal. O Paraguai liderou a classificação, com 77% de recomendações favoráveis, seguido por Chile e República Dominicana, ambos com 68%, e Peru, com 64%.",
+    "Na contramão do país vizinho, o Brasil apareceu na penúltima posição, com apenas 18% de recomendações favoráveis, à frente somente do México, que registrou 10%. A diferença entre Brasil e Paraguai chegou a 59 pontos percentuais.",
+    "Entre os fatores que favorecem a economia paraguaia estão a baixa carga tributária, o crescimento econômico, a estabilidade macroeconômica e a ampla disponibilidade de energia hidrelétrica. O imposto sobre a renda empresarial no país possui alíquota geral de 10%."
+  ],
+  "fonte": "Índice Internacional de Risco-País 2026, Adam Smith Center (FIU)"
+}
