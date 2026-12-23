@@ -128,7 +128,7 @@ const paginaInicial = (e) => `<section class="capa" id="inicio">
   <section class="faixa" id="mercado">
     <h2>Mercado, <em>sem complicar</em></h2>
     <ul class="textos">${lista(textos.slice(0, 3), (texto) => chamadaTexto(texto, e))}</ul>
-    ${textos.length > 3 ? `<a class="ligacao" href="${e.mercado}">Ver todos os textos</a>` : ""}
+    ${textos.length > 3 ? `<a class="ligacao" href="${e.mercado}">Ler mais</a>` : ""}
   </section>
   <section class="fecho">
     <img src="${e.arquivo("img/porto-belo-tarde.webp")}" width="1800" height="1013" alt="" loading="lazy">
